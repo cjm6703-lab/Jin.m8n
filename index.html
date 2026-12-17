@@ -424,6 +424,47 @@ td:nth-child(3){color:var(--ink-2)}
 .award b{display:block;font-size:12.5px;line-height:1.45}
 .award span{display:block;font-size:11px;color:var(--muted);margin-top:2px;font-family:"JetBrains Mono",monospace;letter-spacing:-.02em}
 
+/* ---------- organization ---------- */
+.org-sum{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 24px}
+@media(min-width:900px){.org-sum{margin-bottom:32px}}
+.org-ceo{
+  max-width:430px;margin:0 auto;text-align:center;
+  border:1px solid color-mix(in srgb,var(--brand) 30%,transparent);
+  border-radius:18px;padding:14px 20px 15px;
+  background:linear-gradient(160deg,#1d2c6e,var(--navy) 76%);
+  color:#eaf1fb;box-shadow:0 18px 38px -26px rgba(14,26,68,.95);
+}
+.org-ceo .r{display:block;font-family:"Barlow Condensed",sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.16em;color:#8fd8ef;text-transform:uppercase}
+.org-ceo b{display:block;font-size:23px;letter-spacing:-.045em;line-height:1.2;margin-top:5px;color:#fff}
+.org-ceo .d{display:block;font-size:12px;color:#bdcee5;margin-top:4px}
+.org-stem{width:1px;height:24px;margin:0 auto;background:var(--line-2)}
+@media(max-width:1019px){.org-stem{display:none}}
+.org-units{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media(min-width:760px){.org-units{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media(min-width:1020px){
+  .org-units{grid-template-columns:repeat(4,minmax(0,1fr));padding-top:26px}
+  .org-units::before{content:"";position:absolute;top:0;height:1px;background:var(--line-2);left:calc((100% - 42px)/8);right:calc((100% - 42px)/8)}
+  .unit::before{content:"";position:absolute;top:-26px;left:50%;width:1px;height:26px;background:var(--line-2)}
+}
+.unit{position:relative;min-width:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:var(--bg);padding:15px 14px 14px}
+.uh{display:flex;align-items:flex-start;gap:8px}
+.uh .no{flex:0 0 auto;width:20px;height:20px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--bg);background:var(--brand);margin-top:1px}
+.uh h3{flex:1 1 auto;min-width:0;font-size:14px;letter-spacing:-.03em;line-height:1.4}
+.umeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.umeta .cnt{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;color:var(--brand);background:var(--cyan-soft);border:1px solid color-mix(in srgb,var(--cyan) 24%,transparent);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.umeta .core{font-size:10px;font-weight:700;color:var(--bg);background:var(--brand);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.unit .ur{font-size:12px;color:var(--muted);line-height:1.62;margin-top:8px}
+.ul{margin-top:11px;border-top:1px solid var(--line);padding-top:5px}
+.ul div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--ink-2);line-height:1.5;padding:3px 0}
+.ul span{min-width:0}
+.ul b{flex:0 0 auto;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;color:var(--brand)}
+.uch{font-family:"Barlow Condensed",sans-serif;font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase;margin-top:13px}
+.uproj{margin-top:6px;display:grid;gap:2px}
+.uproj li{position:relative;font-size:11.5px;color:var(--ink-2);line-height:1.5;padding-left:10px}
+.uproj li::before{content:"";position:absolute;left:0;top:7px;width:3px;height:3px;border-radius:50%;background:var(--cyan);opacity:.85}
+.org-foot{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--muted);line-height:1.6}
+.org-foot b{color:var(--ink);font-weight:700}
+
 /* timeline + growth */
 .hist{display:grid;gap:24px}
 @media(min-width:980px){.hist{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}}
@@ -519,6 +560,7 @@ td:nth-child(3){color:var(--ink-2)}
         <li><a href="#service">솔루션</a></li>
         <li><a href="#portfolio">실적</a></li>
         <li><a href="#ceo">대표이사</a></li>
+        <li><a href="#organization">조직도</a></li>
         <li><a href="#contact">문의</a></li>
       </ul>
     </nav>
@@ -1101,11 +1143,118 @@ td:nth-child(3){color:var(--ink-2)}
     </div>
   </section>
 
-  <!-- ============ 10 HISTORY ============ -->
+  <!-- ============ 10 ORGANIZATION ============ -->
+  <section class="sec sec-soft" id="organization">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-no"><span class="n mono">10</span><span class="bar"></span><span class="label">Organization</span></div>
+        <h2>대표이사 직속 4대 본부,<br>총 10명의 전문 조직</h2>
+        <p>공공 ISP·TA 컨설팅, 피지컬 AI, AI·데이터 기술, 그리고 세일즈·입찰·계약을 맡는 경영지원까지 — 제안부터 구축·운영까지 한 조직 안에서 이어집니다.</p>
+      </div>
+
+      <div class="org-sum">
+        <span class="chip c">총 10명</span>
+        <span class="chip c">4대 본부·팀</span>
+        <span class="chip">대표이사 직속</span>
+        <span class="chip">직책·역할 중심 조직도</span>
+      </div>
+
+      <div class="org">
+        <div class="org-ceo">
+          <span class="r">대표이사 · CEO</span>
+          <b>최진민</b>
+          <span class="d">경영 총괄 · 사업전략 · 대외협력</span>
+        </div>
+        <div class="org-stem" aria-hidden="true"></div>
+
+        <div class="org-units">
+          <div class="unit">
+            <div class="uh"><span class="no">①</span><h3>공공·ISP 컨설팅본부</h3></div>
+            <div class="umeta"><span class="cnt">3명</span><span class="core">핵심</span></div>
+            <p class="ur">공공·금융 ISP/BPR/TA 전략 수립, 클라우드 전환 상세설계, 차세대 시스템 기획</p>
+            <div class="ul">
+              <div><span>본부장</span><b>1</b></div>
+              <div><span>ISP·BPR 수립 · 수석 컨설턴트</span><b>1</b></div>
+              <div><span>TA·품질관리(PMO) · 책임 컨설턴트</span><b>1</b></div>
+            </div>
+            <div class="uch">주요 수행</div>
+            <ul class="uproj">
+              <li>병무청 차세대 ISP</li>
+              <li>경찰청 실종아동 ISP</li>
+              <li>소방청 119 BPR/ISP</li>
+              <li>국민권익위 AI 상담 BPR/ISP</li>
+              <li>국방부 재정정보 ISP</li>
+              <li>한국도로공사 교통데이터 ISP</li>
+            </ul>
+          </div>
+
+          <div class="unit">
+            <div class="uh"><span class="no">②</span><h3>피지컬 AI 사업본부</h3></div>
+            <div class="umeta"><span class="cnt">3명</span><span class="core">핵심</span></div>
+            <p class="ur">자율순찰로봇·휴머노이드 솔루션, FMS 통합관제 SW, 현장 실증(PoC)·구축</p>
+            <div class="ul">
+              <div><span>본부장</span><b>1</b></div>
+              <div><span>로봇 솔루션 · 자율순찰·휴머노이드</span><b>1</b></div>
+              <div><span>관제·실증 · FMS·PoC 엔지니어</span><b>1</b></div>
+            </div>
+            <div class="uch">주요 수행</div>
+            <ul class="uproj">
+              <li>자율순찰로봇 도입·실증</li>
+              <li>휴머노이드 솔루션</li>
+              <li>FMS 통합관제</li>
+              <li>스마트 물류·로봇</li>
+              <li>실증단지·테스트베드</li>
+            </ul>
+          </div>
+
+          <div class="unit">
+            <div class="uh"><span class="no">③</span><h3>AI·데이터 기술본부</h3></div>
+            <div class="umeta"><span class="cnt">2명</span></div>
+            <p class="ur">생성형 AI·LLM 구축, 데이터 품질·거버넌스, 빅데이터 플랫폼 아키텍처</p>
+            <div class="ul">
+              <div><span>본부장</span><b>1</b></div>
+              <div><span>AI·데이터 엔지니어 · LLM·빅데이터</span><b>1</b></div>
+            </div>
+            <div class="uch">주요 수행</div>
+            <ul class="uproj">
+              <li>생성형 AI·LLM</li>
+              <li>RAG·에이전트</li>
+              <li>데이터 품질·거버넌스</li>
+              <li>빅데이터 플랫폼</li>
+              <li>클라우드 아키텍처</li>
+            </ul>
+          </div>
+
+          <div class="unit">
+            <div class="uh"><span class="no">④</span><h3>경영지원·사업기획팀</h3></div>
+            <div class="umeta"><span class="cnt">1명</span></div>
+            <p class="ur">전 본부를 지원하는 세일즈·입찰·계약의 단일 창구</p>
+            <div class="ul">
+              <div><span>팀장 · 제안·입찰·파트너·재무</span><b>1</b></div>
+            </div>
+            <div class="uch">주요 수행</div>
+            <ul class="uproj">
+              <li>나라장터 투찰</li>
+              <li>제안서 총괄</li>
+              <li>계약·정산</li>
+              <li>파트너·총판 관리</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="org-foot">
+          <span><b>총 10명</b> — 대표이사 1명 + 4대 본부 9명</span>
+          <span>공공 ISP·TA · 피지컬 AI · AI·데이터 · 경영지원</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 11 HISTORY ============ -->
   <section class="sec sec-soft" id="history">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-no"><span class="n mono">10</span><span class="bar"></span><span class="label">History</span></div>
+        <div class="sec-no"><span class="n mono">11</span><span class="bar"></span><span class="label">History</span></div>
         <h2>연혁</h2>
       </div>
 
@@ -1162,11 +1311,11 @@ td:nth-child(3){color:var(--ink-2)}
     </div>
   </section>
 
-  <!-- ============ 11 CONTACT ============ -->
+  <!-- ============ 12 CONTACT ============ -->
   <section class="sec sec-dark" id="contact">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-no"><span class="n mono">11</span><span class="bar"></span><span class="label">Contact</span></div>
+        <div class="sec-no"><span class="n mono">12</span><span class="bar"></span><span class="label">Contact</span></div>
         <h2>문의하기</h2>
         <p>ISP·TA 컨설팅, 피지컬 AI 도입 검토, 로봇 PoC, 제안요청서(RFP) 자문까지 — 편한 방법으로 연락 주십시오.</p>
       </div>
